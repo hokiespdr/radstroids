@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=3 uid="uid://cif16fbelnm05"]
+
+[ext_resource type="PackedScene" uid="uid://chsxmgeyue0yc" path="res://Scenes/systems/rooms/room.tscn" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://drlkovy7yb7ia" path="res://Scenes/gameObjects/player/player.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://cotre52o2mfu2" path="res://Scenes/gameObjects/player/bullets/bullet_manager.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://gwof4a3s7crs" path="res://Scenes/gameObjects/enemies/turret/turret.tscn" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://ddxf7deghtan1" path="res://Scenes/systems/camera/camera.tscn" id="5_kry3j"]
+[ext_resource type="PackedScene" uid="uid://btn7dwutdfnqk" path="res://ui/repairMenyu/repairMenu.tscn" id="6_21xkr"]
+
+[node name="Main" type="Node2D"]
+
+[node name="room" parent="." instance=ExtResource("1_bo1nx")]
+
+[node name="enemyBulletManager" type="Node2D" parent="."]
+
+[node name="player" parent="." node_paths=PackedStringArray("bulletManager") instance=ExtResource("1_jjgbg")]
+position = Vector2(242, 138)
+bulletManager = NodePath("../bulletManager")
+moveSpeed = 125
+drag = 5
+
+[node name="bulletManager" parent="." instance=ExtResource("3_8gbba")]
+
+[node name="turret" parent="." node_paths=PackedStringArray("bulletManager") instance=ExtResource("4_jjvhh")]
+position = Vector2(470, 93)
+bulletManager = NodePath("../enemyBulletManager")
+
+[node name="camera" parent="." instance=ExtResource("5_kry3j")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="repairMenu" parent="UI" instance=ExtResource("6_21xkr")]

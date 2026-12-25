@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cf1uowyr546xr"]
+
+[ext_resource type="Script" uid="uid://d2m64jrvbeu1x" path="res://Scenes/gameObjects/player/bullets/bullet.gd" id="1_njv58"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cs61v"]
+size = Vector2(7, 2)
+
+[node name="bullet" type="CharacterBody2D" unique_id=837185261]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_njv58")
+bulletSpeed = 600
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1449013178]
+offset_left = -4.0
+offset_top = -1.0
+offset_right = 4.0
+offset_bottom = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1287339678]
+shape = SubResource("RectangleShape2D_cs61v")

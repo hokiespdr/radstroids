@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3 uid="uid://drlkovy7yb7ia"]
+
+[ext_resource type="Script" uid="uid://bkkly2nkyorrn" path="res://Scenes/gameObjects/player/player.gd" id="1_avp3v"]
+[ext_resource type="Shader" uid="uid://ctxfsxaw1eryf" path="res://Scenes/gameObjects/player/damage.gdshader" id="2_678ce"]
+[ext_resource type="Texture2D" uid="uid://bdm0r2wlipp5u" path="res://Scenes/gameObjects/player/ship.png" id="2_avp3v"]
+[ext_resource type="Script" uid="uid://b2t1j71phngeu" path="res://Scenes/gameObjects/player/damage_manager.gd" id="3_m2uio"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_unetc"]
+shader = ExtResource("2_678ce")
+shader_parameter/yellow_threshold = 0.05
+shader_parameter/orange_threshold = 0.3
+shader_parameter/red_threshold = 0.05
+shader_parameter/hole_threshold = 0.85
+shader_parameter/yellow_color = Color(1, 0.85, 0, 1)
+shader_parameter/orange_color = Color(1, 0.35, 0, 1)
+shader_parameter/red_color = Color(1, 0, 0, 1)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_678ce"]
+points = PackedVector2Array(24.444448, 24.622225, -24.444445, 24.622225, -2.7120493e-06, -62.04445)
+
+[node name="player" type="CharacterBody2D" groups=["player"]]
+scale = Vector2(0.45, 0.45)
+script = ExtResource("1_avp3v")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_unetc")
+position = Vector2(1.999999, 5.684342e-14)
+rotation = 1.5707964
+scale = Vector2(0.1357422, 0.23681644)
+texture = ExtResource("2_avp3v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-17.6, 3.6948218e-14)
+rotation = 1.5707964
+shape = SubResource("ConvexPolygonShape2D_678ce")
+
+[node name="BulletSpawn" type="Marker2D" parent="."]
+position = Vector2(44.444447, 0)
+
+[node name="Vertices" type="Node" parent="."]
+
+[node name="Nose" type="Marker2D" parent="Vertices"]
+position = Vector2(20, 0)
+
+[node name="Left" type="Marker2D" parent="Vertices"]
+position = Vector2(-19, -11)
+
+[node name="Right" type="Marker2D" parent="Vertices"]
+position = Vector2(-19, 11)
+
+[node name="damageManager" type="Node" parent="." node_paths=PackedStringArray("player_sprite")]
+script = ExtResource("3_m2uio")
+player_sprite = NodePath("../Sprite2D")

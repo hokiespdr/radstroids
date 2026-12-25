@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://cotre52o2mfu2"]
+
+[ext_resource type="Script" uid="uid://kyox5b16qsl1" path="res://Scenes/gameObjects/player/bullets/bullet_manager.gd" id="1_m3yhq"]
+[ext_resource type="PackedScene" uid="uid://cf1uowyr546xr" path="res://Scenes/gameObjects/player/bullets/bullet.tscn" id="2_eykpu"]
+
+[node name="bulletManager" type="Node"]
+script = ExtResource("1_m3yhq")
+bulletScene = ExtResource("2_eykpu")
