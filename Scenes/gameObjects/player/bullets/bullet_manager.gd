@@ -18,10 +18,9 @@ func spawnBullet(position, direction):
 	
 	var bulletInstance = bulletScene.instantiate()
 	
-	var unitDirection = Vector2.RIGHT.rotated(direction).normalized()
 	bulletInstance.global_position = position
-	bulletInstance.direction = unitDirection
-	bulletInstance.rotation = direction
+	bulletInstance.direction = direction
+	bulletInstance.rotation = direction.angle()
 	
 	self.add_child(bulletInstance)
 	

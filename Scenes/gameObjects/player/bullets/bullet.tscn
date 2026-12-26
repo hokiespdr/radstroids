@@ -8,11 +8,11 @@ script = ExtResource("2_gcrnt")
 metadata/_custom_type_script = "uid://c2ee2dud8jsg5"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cs61v"]
-size = Vector2(8, 4)
+size = Vector2(14, 2)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_njv58"]
-radius = 2.0
-height = 6.0
+radius = 1.0
+height = 14.0
 
 [node name="bullet" type="CharacterBody2D"]
 collision_layer = 0
@@ -22,10 +22,10 @@ bulletSpeed = 600
 baseResource = SubResource("Resource_yux3x")
 
 [node name="ColorRect" type="ColorRect" parent="."]
-offset_left = -4.0
-offset_top = -2.0
-offset_right = 4.0
-offset_bottom = 2.0
+offset_left = -7.0
+offset_top = -1.0
+offset_right = 7.0
+offset_bottom = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_cs61v")

@@ -32,7 +32,7 @@ collision_mask = 16
 script = ExtResource("1_qlt0u")
 bullet = ExtResource("2_wk7ss")
 shootSpeed = 0.2
-bulletDamage = 0.3
+bulletDamage = 0.2
 
 [node name="shootTimer" type="Timer" parent="."]
 wait_time = 3.0

@@ -15,17 +15,21 @@
 
 [node name="player" parent="." node_paths=PackedStringArray("bulletManager") instance=ExtResource("1_jjgbg")]
 position = Vector2(242, 138)
+scale = Vector2(0.45, 0.45)
 bulletManager = NodePath("../bulletManager")
-moveSpeed = 125
-drag = 5
-
-[node name="bulletManager" parent="." instance=ExtResource("3_8gbba")]
+maxSpeed = 3000
+thrustSpeed = 500
+reverseForce = 150
+drag = 2
+rotationDrag = 4
 
 [node name="turret" parent="." node_paths=PackedStringArray("bulletManager") instance=ExtResource("4_jjvhh")]
 position = Vector2(470, 93)
 bulletManager = NodePath("../enemyBulletManager")
 
 [node name="camera" parent="." instance=ExtResource("5_kry3j")]
+
+[node name="bulletManager" parent="." instance=ExtResource("3_8gbba")]
 
 [node name="UI" type="CanvasLayer" parent="."]
 

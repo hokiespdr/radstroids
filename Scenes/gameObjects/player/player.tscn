@@ -1,53 +1,102 @@
-[gd_scene load_steps=7 format=3 uid="uid://drlkovy7yb7ia"]
+[gd_scene load_steps=13 format=3 uid="uid://drlkovy7yb7ia"]
 
 [ext_resource type="Script" uid="uid://bkkly2nkyorrn" path="res://Scenes/gameObjects/player/player.gd" id="1_avp3v"]
 [ext_resource type="Shader" uid="uid://ctxfsxaw1eryf" path="res://Scenes/gameObjects/player/damage.gdshader" id="2_678ce"]
 [ext_resource type="Texture2D" uid="uid://bdm0r2wlipp5u" path="res://Scenes/gameObjects/player/ship.png" id="2_avp3v"]
+[ext_resource type="Shader" uid="uid://og844psfmnq8" path="res://Scenes/gameObjects/player/outlineDashed.gdshader" id="2_knbow"]
 [ext_resource type="Script" uid="uid://b2t1j71phngeu" path="res://Scenes/gameObjects/player/damage_manager.gd" id="3_m2uio"]
+[ext_resource type="Texture2D" uid="uid://dyqbf3knjl5op" path="res://Scenes/gameObjects/player/shipOutline.png" id="3_ru6wr"]
+[ext_resource type="Shader" uid="uid://b7it81p11drc3" path="res://Scenes/gameObjects/player/turretInverseShader.gdshader" id="5_l5qvp"]
+[ext_resource type="Texture2D" uid="uid://cpe4eikaryka5" path="res://Scenes/gameObjects/player/turret.png" id="5_unetc"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_unetc"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kjnnw"]
+shader = ExtResource("2_knbow")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 18.0690008107775
+shader_parameter/dash_count = 16.000000569999997
+shader_parameter/dash_gap = 0.8000000363700599
+shader_parameter/dash_speed = -0.4999997862500001
+shader_parameter/smoothness = 0.00999999977648
+shader_parameter/shader_time = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_knbow"]
 shader = ExtResource("2_678ce")
-shader_parameter/yellow_threshold = 0.05
-shader_parameter/orange_threshold = 0.3
-shader_parameter/red_threshold = 0.05
-shader_parameter/hole_threshold = 0.85
-shader_parameter/yellow_color = Color(1, 0.85, 0, 1)
-shader_parameter/orange_color = Color(1, 0.35, 0, 1)
-shader_parameter/red_color = Color(1, 0, 0, 1)
+shader_parameter/damage_grid_size = 32.0
+shader_parameter/nose_uv = Vector2(0, 0)
+shader_parameter/left_uv = Vector2(0, 0)
+shader_parameter/right_uv = Vector2(0, 0)
+shader_parameter/damage_threshold = 0.85
+shader_parameter/chip_size = 2.0
+shader_parameter/chip_pixel_size = 2.0
+shader_parameter/chip_strength = 1.0
+shader_parameter/stage_1_threshold = 0.15
+shader_parameter/stage_2_threshold = 0.35
+shader_parameter/stage_3_threshold = 0.6
+shader_parameter/stage_1_density = 0.25
+shader_parameter/stage_2_density = 0.5
+shader_parameter/stage_3_density = 0.75
 
-[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_678ce"]
-points = PackedVector2Array(24.444448, 24.622225, -24.444445, 24.622225, -2.7120493e-06, -62.04445)
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_ghm1n"]
+points = PackedVector2Array(25.999998, 25.399998, -25.999994, 25.399998, -2.823755e-06, -64.59999)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ghm1n"]
+shader = ExtResource("5_l5qvp")
 
 [node name="player" type="CharacterBody2D" groups=["player"]]
-scale = Vector2(0.45, 0.45)
 script = ExtResource("1_avp3v")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-material = SubResource("ShaderMaterial_unetc")
-position = Vector2(1.999999, 5.684342e-14)
+[node name="outlineSprite" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_kjnnw")
+position = Vector2(2.3127246, -1.811689e-08)
+rotation = 1.5707964
+scale = Vector2(0.140377, 0.23333186)
+texture = ExtResource("3_ru6wr")
+
+[node name="Vertices" type="Node2D" parent="."]
+
+[node name="Nose" type="Marker2D" parent="Vertices"]
+position = Vector2(47, 0)
+
+[node name="Left" type="Marker2D" parent="Vertices"]
+position = Vector2(-43, -26)
+
+[node name="Right" type="Marker2D" parent="Vertices"]
+position = Vector2(-43, 26)
+
+[node name="damageManager" type="Node" parent="." node_paths=PackedStringArray("player_sprite")]
+script = ExtResource("3_m2uio")
+damage_radius = 15.0
+destruction_threshold = 1.0
+player_sprite = NodePath("../bodySprite")
+
+[node name="bodySprite" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_knbow")
+position = Vector2(1.9999992, 5.684342e-14)
 rotation = 1.5707964
 scale = Vector2(0.1357422, 0.23681644)
 texture = ExtResource("2_avp3v")
 
+[node name="BackBufferCopy" type="BackBufferCopy" parent="."]
+position = Vector2(-32.22223, 2.222227)
+scale = Vector2(0.9444445, 0.6000001)
+copy_mode = 2
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-17.6, 3.6948218e-14)
+position = Vector2(-17.6, 0)
 rotation = 1.5707964
-shape = SubResource("ConvexPolygonShape2D_678ce")
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("ConvexPolygonShape2D_ghm1n")
 
-[node name="BulletSpawn" type="Marker2D" parent="."]
-position = Vector2(44.444447, 0)
+[node name="turretSprite" type="Sprite2D" parent="."]
+z_index = 1
+z_as_relative = false
+material = SubResource("ShaderMaterial_ghm1n")
+position = Vector2(-17.777775, 2.861023e-06)
+rotation = 1.5707964
+scale = Vector2(0.19301286, 0.19301286)
+texture = ExtResource("5_unetc")
 
-[node name="Vertices" type="Node" parent="."]
-
-[node name="Nose" type="Marker2D" parent="Vertices"]
-position = Vector2(20, 0)
-
-[node name="Left" type="Marker2D" parent="Vertices"]
-position = Vector2(-19, -11)
-
-[node name="Right" type="Marker2D" parent="Vertices"]
-position = Vector2(-19, 11)
-
-[node name="damageManager" type="Node" parent="." node_paths=PackedStringArray("player_sprite")]
-script = ExtResource("3_m2uio")
-player_sprite = NodePath("../Sprite2D")
+[node name="BulletSpawn" type="Marker2D" parent="turretSprite"]
+position = Vector2(-4.6671225e-06, -241.78008)
+rotation = -1.5707964
+scale = Vector2(7.543742, 7.543742)
